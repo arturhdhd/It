@@ -1,0 +1,53 @@
+name: BookWorld Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Backend/wwwroot/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Prepare wwwroot and preserve old bookmarks
+        shell: bash
+        run: |
+          set -eu
+          site="$RUNNER_TEMP/bookworld-pages"
+          mkdir -p "$site"
+          cp -R Backend/wwwroot/. "$site/"
+          mkdir -p "$site/Backend/wwwroot"
+          for page in index.html book.html reader.html; do
+            test -s "$site/$page"
+            cat > "$site/Backend/wwwroot/$page" <<HTML
+          <!doctype html>
+          <html lang="ru"><meta charset="utf-8"><title>BookWorld</title>
+          <script>location.replace("../../$page" + location.search + location.hash);</script>
+          <a href="../../$page">Перейти в BookWorld</a></html>
+          HTML
+          done
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/bookworld-pages
+      - id: deployment
+        uses: actions/deploy-pages@v4
