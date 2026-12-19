@@ -1,0 +1,21 @@
+name: bookworld
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: bookworld_sqlserver
+    restart: unless-stopped
+
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "${DB_PASSWORD}"
+
+    ports:
+      - "127.0.0.1:1434:1433"
+
+    volumes:
+      - bookworld_data:/var/opt/mssql
+
+volumes:
+  bookworld_data:
