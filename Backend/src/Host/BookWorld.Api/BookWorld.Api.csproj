@@ -5,4 +5,8 @@
     <ProjectReference Include="../../Shared/BookWorld.SharedKernel/BookWorld.SharedKernel.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+
 </Project>

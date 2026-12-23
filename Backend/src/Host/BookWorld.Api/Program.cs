@@ -2,7 +2,10 @@ using BookWorld.Modules.Catalog;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddCatalog(builder.Configuration);
+
 var app = builder.Build();
+
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
