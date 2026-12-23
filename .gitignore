@@ -16,3 +16,25 @@ obj/
 
 # Исходные данные для импорта
 migration/
+# Локальная конфигурация
+.env.*
+!.env.example
+*.local
+*.log
+
+# Зависимости Frontend
+node_modules/
+
+# Результаты сборки Frontend
+.react-router/
+build/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Результаты тестирования
+coverage/
+TestResults/
+playwright-report/
+test-results/
+storybook-static/
