@@ -3,4 +3,10 @@
   <Folder Name="/src/Host/">
     <Project Path="src/Host/BookWorld.Api/BookWorld.Api.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/">
+    <Project Path="src/Modules/BookWorld.Modules.Catalog/BookWorld.Modules.Catalog.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/BookWorld.SharedKernel/BookWorld.SharedKernel.csproj" />
+  </Folder>
 </Solution>
