@@ -1,21 +1,27 @@
 name: bookworld
 
 services:
-  sqlserver:
-    image: mcr.microsoft.com/mssql/server:2022-latest
-    container_name: bookworld_sqlserver
+  postgres:
+    image: postgres:18.7
+    container_name: bookworld_postgres
     restart: unless-stopped
 
     environment:
-      ACCEPT_EULA: "Y"
-      MSSQL_PID: "Developer"
-      MSSQL_SA_PASSWORD: "${DB_PASSWORD}"
+      POSTGRES_DB: ${POSTGRES_DB:?Укажите POSTGRES_DB в .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Укажите POSTGRES_USER в .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Укажите POSTGRES_PASSWORD в .env}
 
     ports:
-      - "127.0.0.1:1434:1433"
+      - "127.0.0.1:5432:5432"
 
     volumes:
-      - bookworld_data:/var/opt/mssql
+      - postgres_data:/var/lib/postgresql
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
 volumes:
-  bookworld_data:
+  postgres_data:
