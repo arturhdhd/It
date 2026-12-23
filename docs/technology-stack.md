@@ -29,7 +29,7 @@ BookWorld предназначен для читателей, Studio — для 
 | Компонент | Версия | Как используем |
 |---|---|---|
 | Visual Studio Community | 2026 | Решение `Backend/BookWorld.slnx` |
-| .NET SDK | 10.0.405 | `global.json`, политика `latestPatch` |
+| .NET SDK | 10.0.405 | `global.json`, политика `major` |
 | .NET и ASP.NET Core | 10.0.16, ветка 10 LTS | Целевая платформа `net10.0`, язык C# 14 |
 | Microsoft.EntityFrameworkCore и Microsoft.EntityFrameworkCore.Design | 10.0.16 | Модели и миграции Code First |
 | dotnet-ef | 10.0.16 | Инструмент командной строки для миграций |
