@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'Backend/wwwroot/**'
+      - 'Backend/src/Host/BookWorld.Api/wwwroot/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -35,7 +35,7 @@ jobs:
           set -eu
           site="$RUNNER_TEMP/bookworld-pages"
           mkdir -p "$site"
-          cp -R Backend/wwwroot/. "$site/"
+          cp -R Backend/src/Host/BookWorld.Api/wwwroot/. "$site/"
           mkdir -p "$site/Backend/wwwroot"
           for page in index.html book.html reader.html; do
             test -s "$site/$page"
